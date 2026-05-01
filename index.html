@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LoremGen — Text Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+    <h1 class="title">📄 Lorem<span class="accent">Gen</span></h1>
+    <div class="controls">
+        <div class="control"><label>Type</label>
+            <select id="type" class="input" onchange="generate()"><option value="paragraphs">Paragraphs</option><option value="sentences">Sentences</option><option value="words">Words</option><option value="list">List Items</option></select></div>
+        <div class="control"><label>Count</label>
+            <input type="number" id="count" class="input" value="3" min="1" max="50" oninput="generate()"></div>
+        <div class="control"><label>Style</label>
+            <select id="style" class="input" onchange="generate()"><option value="lorem">Classic Lorem</option><option value="hipster">Hipster</option><option value="tech">Tech</option><option value="pirate">Pirate</option></select></div>
+        <div class="control"><label>Wrap</label>
+            <select id="wrap" class="input" onchange="generate()"><option value="none">None</option><option value="p">HTML &lt;p&gt;</option><option value="div">HTML &lt;div&gt;</option></select></div>
+    </div>
+    <div class="output-bar"><span class="word-count" id="word-count">0 words</span><button class="btn btn-primary" onclick="copyOutput()">📋 Copy</button></div>
+    <div class="output" id="output"></div>
+</div>
+<script src="app.js"></script>
+</body></html>
